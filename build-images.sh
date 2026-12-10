@@ -49,7 +49,7 @@ buildah config --entrypoint=/ \
     --label="org.nethserver.tcp-ports-demand=1" \
     --label="org.nethserver.rootfull=0" \
     --label="org.nethserver.min-core=3.20.1" \
-    --label="org.nethserver.images=library/postgres:17.12-alpine casbin/casdoor:v4.35.0" \
+    --label="org.nethserver.images=library/postgres:17.12-alpine casbin/casdoor:v4.30.0" \
     "${container}"
 # Commit the image
 buildah commit "${container}" "${repobase}/${reponame}"
