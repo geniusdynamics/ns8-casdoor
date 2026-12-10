@@ -61,3 +61,14 @@ file, and the identity of the managed LDAP connector. The module API credentials
 After moving or restoring an instance, save the NS8 settings to reconcile the
 connector with the destination node's LDAP proxy.
 Keep an independent local administrator available for this operation.
+
+## Metrics
+
+`imageroot/bin/export-metrics` exports Prometheus metrics through the NS8 node
+exporter (run every 5 minutes, no HTTP port is opened): `casdoor_module_info`,
+`casdoor_module_configured`, `casdoor_containers_running` and
+`casdoor_containers_total`.
+
+Metrics are on by default. Disable them per instance with
+`redis-exec HSET module/<module_id>/metrics enabled 0`, re-enable with
+`enabled 1`; `METRICS_ENABLED=0` in the module environment also disables them.
